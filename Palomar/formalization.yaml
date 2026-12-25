@@ -2,7 +2,7 @@
 version: v0.4
 project:
   name: 3D Boundary Rigidity from Semidefinite Boundary Hessians of Distance Difference Functions (Yi Theorem 1)
-  description: 'Standalone Lean 4 (v4.36.0) + Mathlib formalization of Yuchao Yi''s Theorem 1 ((ii) => (i), arXiv:2612.02842) in dimension 3 with zero auxiliary named inputs: given two smooth cometrics G_1, G_2 on R^3 simple on an open U subset closedBall 0 R, a compact geodesically convex M subset U with preconnected interior M and frontier M, immersed C^3 chart cover of dM, C^2 defining function h of dM, equal induced boundary metrics, strict inwardness, Yi''s semidefinite boundary Hessian condition (ii) in every immersed chart of dM, and inward unit conormals at one base boundary point entering interior M, there exists a continuous bijection F : M -> M fixing dM that maps interior M onto interior M, preserves all boundary distance functions r_2(p, F x) = r_1(p, x), has dF(x) a linear isometry of dual metrics on interior M, and preserves all interior distances. Includes a flat unit-ball consistency witness verifying all standing hypotheses simultaneously.'
+  description: 'Standalone Lean 4 (v4.36.0) + Mathlib formalization of Yuchao Yi''s Theorem 1 ((ii) => (i), arXiv:2612.02842) in dimension 3 with zero auxiliary named inputs: given two smooth cometrics G_1, G_2 on R^3 simple on an open U subset closedBall 0 R, a compact geodesically convex M subset U with preconnected interior M and frontier M, immersed C^3 chart cover of dM, C^2 defining function h of dM, equal induced boundary metrics, strict inwardness, Yi''s semidefinite boundary Hessian condition (ii) in every immersed chart of dM, and inward unit conormals at one base boundary point entering interior M, there exists a continuous bijection F : M -> M fixing dM that maps interior M onto interior M, preserves all boundary distance functions r_2(p, F x) = r_1(p, x), has dF(x) a linear isometry of dual metrics on interior M, and preserves all interior distances. Includes a non-trivial two-metric witness (G_1 = I and sheared metric G_2 != G_1) discharging every standing hypothesis simultaneously.'
   authors:
   - Skyler Niedzielski
   license: Apache-2.0
@@ -43,11 +43,11 @@ automation:
       wall_time: not tracked
       spend_usd: subscription-based
       hardware: cloud Linux VM
-    prompting_notes: Formalized Yi''s focus-time dichotomy (Prop 3.1), focus-map constancy and chart openness (Prop 3.2), collar estimate (Prop 3.3), global interior focus map (Prop 3.4), cosphere coverage (Lemma 2.1), distance maximum representation (Lemma 2.2), surjectivity and boundary extension, and flat unit-ball hypothesis consistency witness.
+    prompting_notes: Formalized Yi''s focus-time dichotomy (Prop 3.1), focus-map constancy and chart openness (Prop 3.2), collar estimate (Prop 3.3), global interior focus map (Prop 3.4), cosphere coverage (Lemma 2.1), distance maximum representation (Lemma 2.2), surjectivity and boundary extension, and a two-metric shear witness (G_2 != G_1) on the unit ball.
   spend_usd: subscription-based
   notes: Directed and maintained by Skyler Niedzielski using AI coding agents.
 fidelity:
-  divergences: 'None between Palomar.Challenge and Palomar.Solution. To formalize the manifold-with-boundary setting in R^3 without an abstract manifold-with-boundary library, yi_boundary_rigidity_3d assumes M sits inside an open simple ambient U subset closedBall 0 R and is geodesically convex for both metrics, dM is covered by immersed C^3 charts and cut out by a C^2 defining function h (weaker than smooth boundary), and inward unit conormals at one base boundary point p_0 = phi_0(0) enter interior M. The theorem proves the (ii) => (i) implication in dimension 3 and constructs F as a continuous bijection on M fixing dM that is a C^1 isometry on interior M; the consistency witness yi_boundary_rigidity_flat_ball_consistency_witness uses G_1 = G_2 = I on the unit ball to certify joint consistency of the standing hypotheses.'
+  divergences: 'None between Palomar.Challenge and Palomar.Solution. To formalize the manifold-with-boundary setting in R^3 without an abstract manifold-with-boundary library, yi_boundary_rigidity_3d assumes M sits inside an open simple ambient U subset closedBall 0 R and is geodesically convex for both metrics, dM is covered by immersed C^3 charts and cut out by a C^2 defining function h (weaker than smooth boundary), and inward unit conormals at one base boundary point p_0 = phi_0(0) enter interior M. The theorem proves the (ii) => (i) implication in dimension 3 and constructs F as a continuous bijection on M fixing dM that is a C^1 isometry on interior M; the two-metric witness yi_boundary_rigidity_two_metric_witness constructs a curved sheared cometric G_2 != flatCometric 3 on the unit ball discharging every standing hypothesis (by Yi''s theorem, G_2 is isometric to G_1 via the shear diffeomorphism).'
 review:
   status: self-assessed
   reviewers:
@@ -61,10 +61,10 @@ alignment:
     module: Palomar.Solution
     status: proved
     note: Bridges to MetricGeodesicFlow3D.yi_theorem1_main (in YiTheorem1Final3D.lean) and extends by identity on frontier M.
-  - source: Flat unit-ball consistency witness discharging all standing hypotheses of Yi Theorem 1
-    lean: YiBoundaryRigidity3DChallenge.yi_boundary_rigidity_flat_ball_consistency_witness
+  - source: Two-metric shear witness (G_2 != G_1) discharging all standing hypotheses of Yi Theorem 1 on the unit ball
+    lean: YiBoundaryRigidity3DChallenge.yi_boundary_rigidity_two_metric_witness
     module: Palomar.Solution
     status: proved
-    note: Combines isMetricSimpleOn_flat, isMetricConvexIn_flat, isImmersedChartCovered_sphere, hin_flat, and yiCondII_flat from YiFlatBallWitness3D.lean.
+    note: Combines YiFlatBallWitness3D and YiTwistBallWitness3D (twCometric_ne_flat, isCometric_tw, isMetricSimpleOn_tw, isMetricConvexIn_tw, hin_tw, yiCondII_tw).
 acknowledgements: Built on Lean 4 (v4.36.0) and Mathlib (v4.36.0); includes upstream Apache-2.0 helper modules from facebookresearch/atlas-lean (see NOTICE and LICENSE.atlas).
 related_formalizations: []

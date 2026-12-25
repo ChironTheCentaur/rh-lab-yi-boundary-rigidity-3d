@@ -6,3 +6,4 @@ module
 
 public import MathlibExt.Analysis.Scattering.YiTheorem1Final3D
 public import MathlibExt.Analysis.Scattering.YiFlatBallWitness3D
+public import MathlibExt.Analysis.Scattering.YiTwistBallWitness3D

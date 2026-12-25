@@ -7,4 +7,4 @@ module
 public import Palomar.Solution
 
 #print axioms YiBoundaryRigidity3DChallenge.yi_boundary_rigidity_3d
-#print axioms YiBoundaryRigidity3DChallenge.yi_boundary_rigidity_flat_ball_consistency_witness
+#print axioms YiBoundaryRigidity3DChallenge.yi_boundary_rigidity_two_metric_witness

@@ -7,6 +7,7 @@ module
 public import Mathlib
 import MathlibExt.Analysis.Scattering.YiTheorem1Final3D
 import MathlibExt.Analysis.Scattering.YiFlatBallWitness3D
+import MathlibExt.Analysis.Scattering.YiTwistBallWitness3D
 
 set_option autoImplicit false
 @[expose] public section
@@ -189,7 +190,8 @@ private lemma cometricInv_eq {d : ℕ} {G : Ed d → Ed d →L[ℝ] Ed d}
   have h1 : G p (e.symm u) = u := by
     change e (e.symm u) = u
     exact e.apply_symm_apply u
-  have hspec : G p (cometricInv G p u) = u := Classical.epsilon_spec ⟨e.symm u, h1⟩
+  have hex : ∃ v : Ed d, G p v = u := ⟨e.symm u, h1⟩
+  have hspec : G p (cometricInv G p u) = u := Classical.epsilon_spec hex
   exact MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.injective_cometric hG p (hspec.trans h1.symm)
 
 private lemma toExtSimple {d : ℕ} {G : Ed d → Ed d →L[ℝ] Ed d}
@@ -338,34 +340,49 @@ theorem yi_boundary_rigidity_3d {G₁ G₂ : Ed 3 → Ed 3 →L[ℝ] Ed 3}
   · rw [Set.image_congr hFext_eq]
     exact hres.2.2.2.1
 
-theorem yi_boundary_rigidity_flat_ball_consistency_witness :
-    IsCometric (flatCometric 3) ∧
+theorem yi_boundary_rigidity_two_metric_witness :
+    ∃ G₂ : Ed 3 → Ed 3 →L[ℝ] Ed 3,
+      (∃ x : Ed 3, G₂ x ≠ flatCometric 3 x) ∧
+      IsCometric (flatCometric 3) ∧ IsCometric G₂ ∧
       IsMetricSimpleOn (flatCometric 3) two_pos (ball (0 : Ed 3) (3 / 2)) ∧
+      IsMetricSimpleOn G₂ two_pos (ball (0 : Ed 3) (3 / 2)) ∧
       IsMetricConvexIn (flatCometric 3) two_pos (ball (0 : Ed 3) (3 / 2)) (closedBall (0 : Ed 3) 1) ∧
+      IsMetricConvexIn G₂ two_pos (ball (0 : Ed 3) (3 / 2)) (closedBall (0 : Ed 3) 1) ∧
       IsImmersedChartCovered (frontier (closedBall (0 : Ed 3) 1)) ∧
       (∀ p ∈ frontier (closedBall (0 : Ed 3) 1), ∀ x ∈ closedBall (0 : Ed 3) 1, x ≠ p →
         0 < ⟪yiN hball p, flatCometric 3 p
-          (metricInitCovectorEps (flatCometric 3) two_pos (ball 0 (3 / 2)) p x)⟫) ∧
+          (metricInitCovectorEps (flatCometric 3) two_pos (ball 0 (3 / 2)) p x)⟫ ∧
+        0 < ⟪yiN hball p, G₂ p
+          (metricInitCovectorEps G₂ two_pos (ball 0 (3 / 2)) p x)⟫) ∧
       (∀ φ V, IsImmersedChartOn (frontier (closedBall (0 : Ed 3) 1)) φ V →
-        YiCondII (flatCometric 3) (flatCometric 3) two_pos (ball 0 (3 / 2))
-          (closedBall 0 1) φ V) := by
+        YiCondII (flatCometric 3) G₂ two_pos (ball 0 (3 / 2)) (closedBall 0 1) φ V) := by
   have hGf := MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.isCometric_flat 3
+  have hGtw := MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.YiTwistBall.isCometric_tw
+  have hflat : flatCometric 3 = MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.flatCometric 3 := rfl
   have hfr : frontier (closedBall (0 : Ed 3) 1) = sphere (0 : Ed 3) 1 :=
     frontier_closedBall 0 one_ne_zero
-  refine ⟨⟨hGf.smooth, hGf.symm, hGf.pos⟩,
+  refine ⟨MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.YiTwistBall.twCometric,
+    MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.YiTwistBall.twCometric_ne_flat,
+    ⟨hGf.smooth, hGf.symm, hGf.pos⟩, ⟨hGtw.smooth, hGtw.symm, hGtw.pos⟩,
     fromExtSimple hGf two_pos MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.YiFlatBall.isMetricSimpleOn_flat,
+    fromExtSimple hGtw two_pos MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.YiTwistBall.isMetricSimpleOn_tw,
     fromExtConvex hGf two_pos MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.YiFlatBall.isMetricConvexIn_flat,
+    fromExtConvex hGtw two_pos MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.YiTwistBall.isMetricConvexIn_tw,
     ?_, ?_, ?_⟩
   · rw [hfr]
     exact MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.YiFlatBall.isImmersedChartCovered_sphere
   · intro p hp x hx hne
     rw [hfr] at hp
-    rw [metricInitCovectorEps_eq hGf two_pos (ball 0 (3 / 2)) p x]
-    exact MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.YiFlatBall.hin_flat hp hx hne
+    refine ⟨?_, ?_⟩
+    · rw [hflat, metricInitCovectorEps_eq hGf two_pos (ball 0 (3 / 2)) p x]
+      exact MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.YiFlatBall.hin_flat hp hx hne
+    · rw [metricInitCovectorEps_eq hGtw two_pos (ball 0 (3 / 2)) p x]
+      exact MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.YiTwistBall.hin_tw hp hx hne
   · intro φ V hφ
     rw [hfr] at hφ
-    exact (yiCondII_iff hGf hGf two_pos (ball 0 (3 / 2)) (closedBall 0 1) φ V).mpr
-      (MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.YiFlatBall.yiCondII_flat hφ)
+    rw [hflat]
+    exact (yiCondII_iff hGf hGtw two_pos (ball 0 (3 / 2)) (closedBall 0 1) φ V).mpr
+      (MathlibExt.Analysis.Scattering.MetricGeodesicFlow3D.YiTwistBall.yiCondII_tw hφ)
 
 end YiBoundaryRigidity3DChallenge
 end

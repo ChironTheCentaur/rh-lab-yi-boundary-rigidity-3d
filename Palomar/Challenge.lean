@@ -170,23 +170,30 @@ theorem yi_boundary_rigidity_3d {G₁ G₂ : Ed 3 → Ed 3 →L[ℝ] Ed 3}
       (∀ p ∈ frontier M, F p = p) ∧ BijOn F M M := by
   sorry
 
-/-- **Flat Unit-Ball Consistency Witness for `yi_boundary_rigidity_3d`:**
-verifies all geometric and analytic hypotheses of `yi_boundary_rigidity_3d` simultaneously for the
-flat unit ball `M = closedBall 0 1 ⊆ U = ball 0 (3/2)` (`R = 2`, `G₁ = G₂ = flatCometric 3`,
-`h = 1 - ‖x‖²`): simplicity, geodesic convexity, immersed `C³` chart cover of `S²`, strict
-inwardness, and Yi's semidefinite boundary Hessian condition (ii) in every immersed chart
-(note: since `G₁ = G₂ = I`, this establishes hypothesis consistency rather than a non-Euclidean pair). -/
-theorem yi_boundary_rigidity_flat_ball_consistency_witness :
-    IsCometric (flatCometric 3) ∧
+/-- **Two-Metric Non-Trivial Witness for `yi_boundary_rigidity_3d` (`G₂ ≠ G₁`):**
+There exists a smooth cometric `G₂` on `ℝ³` genuinely distinct from the flat Euclidean cometric
+`G₁ = flatCometric 3` (`∃ x, G₂ x ≠ flatCometric 3 x`, obtained via a compactly supported shear
+`Φ` supported in `ball 0 (1/2)`) such that `(G₁, G₂)` simultaneously satisfies EVERY geometric and
+analytic hypothesis of `yi_boundary_rigidity_3d` on `M = closedBall 0 1 ⊆ U = ball 0 (3/2)`
+(`R = 2`, `h(x) = 1 - ‖x‖²`): simplicity of `U`, geodesic convexity of `M`, immersed `C³` chart
+cover of `S²`, strict inwardness for both `G₁` and `G₂`, and Yi's semidefinite boundary Hessian
+condition (ii) in every immersed chart of `S²`. -/
+theorem yi_boundary_rigidity_two_metric_witness :
+    ∃ G₂ : Ed 3 → Ed 3 →L[ℝ] Ed 3,
+      (∃ x : Ed 3, G₂ x ≠ flatCometric 3 x) ∧
+      IsCometric (flatCometric 3) ∧ IsCometric G₂ ∧
       IsMetricSimpleOn (flatCometric 3) two_pos (ball (0 : Ed 3) (3 / 2)) ∧
+      IsMetricSimpleOn G₂ two_pos (ball (0 : Ed 3) (3 / 2)) ∧
       IsMetricConvexIn (flatCometric 3) two_pos (ball (0 : Ed 3) (3 / 2)) (closedBall (0 : Ed 3) 1) ∧
+      IsMetricConvexIn G₂ two_pos (ball (0 : Ed 3) (3 / 2)) (closedBall (0 : Ed 3) 1) ∧
       IsImmersedChartCovered (frontier (closedBall (0 : Ed 3) 1)) ∧
       (∀ p ∈ frontier (closedBall (0 : Ed 3) 1), ∀ x ∈ closedBall (0 : Ed 3) 1, x ≠ p →
         0 < ⟪yiN hball p, flatCometric 3 p
-          (metricInitCovectorEps (flatCometric 3) two_pos (ball 0 (3 / 2)) p x)⟫) ∧
+          (metricInitCovectorEps (flatCometric 3) two_pos (ball 0 (3 / 2)) p x)⟫ ∧
+        0 < ⟪yiN hball p, G₂ p
+          (metricInitCovectorEps G₂ two_pos (ball 0 (3 / 2)) p x)⟫) ∧
       (∀ φ V, IsImmersedChartOn (frontier (closedBall (0 : Ed 3) 1)) φ V →
-        YiCondII (flatCometric 3) (flatCometric 3) two_pos (ball 0 (3 / 2))
-          (closedBall 0 1) φ V) := by
+        YiCondII (flatCometric 3) G₂ two_pos (ball 0 (3 / 2)) (closedBall 0 1) φ V) := by
   sorry
 
 end YiBoundaryRigidity3DChallenge
