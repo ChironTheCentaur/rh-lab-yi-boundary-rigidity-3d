@@ -1,0 +1,45 @@
+{
+  "challenge_module": "Palomar.Challenge",
+  "solution_module": "Palomar.Solution",
+  "theorem_names": [
+    "YiBoundaryRigidity3DChallenge.yi_boundary_rigidity_3d",
+    "YiBoundaryRigidity3DChallenge.yi_boundary_rigidity_flat_ball_consistency_witness"
+  ],
+  "definition_names": [
+    "YiBoundaryRigidity3DChallenge.Ed",
+    "YiBoundaryRigidity3DChallenge.Phase",
+    "YiBoundaryRigidity3DChallenge.AnisoMatR",
+    "YiBoundaryRigidity3DChallenge.IsCometric",
+    "YiBoundaryRigidity3DChallenge.flatCometric",
+    "YiBoundaryRigidity3DChallenge.metricHam",
+    "YiBoundaryRigidity3DChallenge.momGrad",
+    "YiBoundaryRigidity3DChallenge.posGrad",
+    "YiBoundaryRigidity3DChallenge.hamField",
+    "YiBoundaryRigidity3DChallenge.spaceBump",
+    "YiBoundaryRigidity3DChallenge.hamBump",
+    "YiBoundaryRigidity3DChallenge.hamCutoffField",
+    "YiBoundaryRigidity3DChallenge.hamFlowEps",
+    "YiBoundaryRigidity3DChallenge.metricNorm",
+    "YiBoundaryRigidity3DChallenge.metricDir",
+    "YiBoundaryRigidity3DChallenge.metricExpEps",
+    "YiBoundaryRigidity3DChallenge.metricPolarDomainEps",
+    "YiBoundaryRigidity3DChallenge.IsMetricSimpleOn",
+    "YiBoundaryRigidity3DChallenge.IsMetricConvexIn",
+    "YiBoundaryRigidity3DChallenge.metricPolarCalibEps",
+    "YiBoundaryRigidity3DChallenge.metricInitCovectorEps",
+    "YiBoundaryRigidity3DChallenge.cometricInv",
+    "YiBoundaryRigidity3DChallenge.IsImmersedChartOn",
+    "YiBoundaryRigidity3DChallenge.IsImmersedChartCovered",
+    "YiBoundaryRigidity3DChallenge.yiN",
+    "YiBoundaryRigidity3DChallenge.yiREps",
+    "YiBoundaryRigidity3DChallenge.shiftChart",
+    "YiBoundaryRigidity3DChallenge.YiCondII",
+    "YiBoundaryRigidity3DChallenge.hball"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
